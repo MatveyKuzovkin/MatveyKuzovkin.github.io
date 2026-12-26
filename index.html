@@ -5,23 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Matvey</title>
   <style>
-    body { font-family: sans-serif; background: #0f172a; color: #e2e8f0;
-           max-width: 600px; margin: 0 auto; padding: 40px 20px; }
-    h1 { color: #38bdf8; }
-    a { color: #38bdf8; }
-    .card { background: #1e293b; padding: 20px; border-radius: 12px; margin-top: 20px; }
+    body {
+      font-family: sans-serif;
+      color: #0c4a6e;
+      background: linear-gradient(180deg, #7dd3fc, #e0f2fe) fixed;
+      min-height: 100vh;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    h1 { color: #075985; }
+    a { color: #0369a1; font-weight: bold; }
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+      box-shadow: 0 8px 24px rgba(3, 105, 161, 0.15);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .snow {
+      position: fixed;
+      top: -30px;
+      color: white;
+      text-shadow: 0 0 4px #0284c7;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
   </style>
 </head>
 <body>
   <h1>Hi, I'm Matvey 👋</h1>
   <p>I'm learning to code and building my first projects.</p>
+
   <div class="card">
     <h2>Skills</h2>
     <p>Python · SQL · Git (learning)</p>
   </div>
+
   <div class="card">
     <h2>Projects</h2>
     <a href="https://github.com/Calmoon-sys/portfolio">My portfolio</a>
   </div>
+
+  <div class="card">
+    <h2>My goals</h2>
+    <ul>
+      <li>Make my own game</li>
+      <li>Learn more SQL</li>
+    </ul>
+  </div>
+
+  <script>
+    function createSnowflake() {
+      const flake = document.createElement("div");
+      flake.className = "snow";
+      flake.textContent = "❄";
+      flake.style.left = Math.random() * 95 + "vw";
+      flake.style.fontSize = 10 + Math.random() * 20 + "px";
+      flake.style.opacity = 0.4 + Math.random() * 0.6;
+      flake.style.animationDuration = 5 + Math.random() * 5 + "s";
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), 10000);
+    }
+    setInterval(createSnowflake, 200);
+  </script>
 </body>
 </html>
