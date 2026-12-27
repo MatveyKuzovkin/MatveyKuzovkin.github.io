@@ -6,60 +6,90 @@
   <title>Matvey Kuzovkin</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
   <style>
-    :root { --bg1: #7dd3fc; --bg2: #e0f2fe; --text: #0c4a6e;
-            --card: rgba(255,255,255,0.75); --accent: #0369a1; --btn-text: white; }
-    body.night { --bg1: #020617; --bg2: #1e3a8a; --text: #e0f2fe;
-                 --card: rgba(15,23,42,0.75); --accent: #7dd3fc; --btn-text: #0f172a; }
-    body { font-family: sans-serif; color: var(--text);
-           background: linear-gradient(180deg, var(--bg1), var(--bg2)) fixed;
-           min-height: 100vh; max-width: 600px; margin: 0 auto; padding: 40px 20px; }
-    .card { background: var(--card); padding: 20px; border-radius: 16px;
-            margin-top: 20px; transition: transform 0.2s; }
-    .card:hover { transform: translateY(-5px); }
-    .btn { display: inline-block; background: var(--accent); color: var(--btn-text);
-           border: none; border-radius: 20px; padding: 10px 18px;
-           font-size: 15px; font-weight: bold; text-decoration: none; cursor: pointer; }
-    .snow { position: fixed; top: -30px; color: white; text-shadow: 0 0 4px #0284c7;
-            pointer-events: none; animation: fall linear forwards; }
-    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    :root { --bg1:#7dd3fc; --bg2:#e0f2fe; --text:#0c4a6e; --card:rgba(255,255,255,.75); --accent:#0369a1; --btn:white; }
+    body.night { --bg1:#020617; --bg2:#1e3a8a; --text:#e0f2fe; --card:rgba(15,23,42,.75); --accent:#7dd3fc; --btn:#0f172a; }
+    body { font-family:sans-serif; line-height:1.6; color:var(--text);
+           background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;
+           min-height:100vh; max-width:640px; margin:0 auto; padding:30px 20px; }
+    .card { background:var(--card); padding:20px; border-radius:16px; margin-top:20px; }
+    .btn { display:inline-block; background:var(--accent); color:var(--btn); border:none; border-radius:20px;
+           padding:10px 16px; font-weight:bold; text-decoration:none; cursor:pointer; }
+    a { color:var(--accent); overflow-wrap:anywhere; }
+    a.btn { color:var(--btn); }
+    li { margin-bottom:8px; }
+    .snow { position:fixed; top:-30px; color:white; text-shadow:0 0 4px #0284c7; pointer-events:none;
+            animation:fall linear forwards; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
   </style>
 </head>
 <body>
-  <button class="btn" id="snowButton">❄ Snow: on</button>
-  <button class="btn" id="themeButton">🌙 Night</button>
+  <button class="btn" id="langButton">🇷🇺 Русский</button>
+  <button class="btn" id="themeButton">🌙</button>
+  <button class="btn" id="snowButton">❄</button>
 
-  <h1>Hi, I'm Matvey Kuzovkin 👋</h1>
-  <p>I'm learning to code and building my own projects.</p>
+  <h1 data-ru="Матвей Кузовкин 👋">Matvey Kuzovkin 👋</h1>
 
   <div class="card">
-    <h2>Skills</h2>
-    <p>Python · SQL (SQLite) · Git (learning)</p>
+    <h2 data-ru="Мотивационное письмо">Motivation letter</h2>
+    <p data-ru="Привет! Я Матвей. 9 лет плавания (2 разряд) научили меня дисциплине и умению идти к цели. Теперь эту настойчивость я вкладываю в программирование: учу Python и SQL и сделал программу, которая обрабатывает результаты соревнований по плаванию. Ещё мне интересны анализ процессов, понятная документация и искусственный интеллект. Моя цель — стать сильным IT-инженером.">Hi! I'm Matvey. Nine years of swimming (2nd sports rank) taught me discipline and how to reach my goals. Now I put that persistence into programming: I'm learning Python and SQL, and I built a program that processes swimming competition results. I'm also interested in process analysis, clear documentation and AI. My goal is to become a strong IT engineer.</p>
   </div>
 
   <div class="card">
-    <h2>Swim Project 🏊</h2>
-    <p>Processes competition results with Python and SQLite and builds Excel reports.</p>
-    <a class="btn" href="https://github.com/MatveyKuzovkin/my-swim-project">View code</a>
+    <h2 data-ru="Навыки">Skills</h2>
+    <p>Python · SQL (SQLite) · Git · BPMN · PlantUML</p>
+    <p data-ru="Английский: B2">English: B2</p>
   </div>
 
   <div class="card">
-    <h2>More projects</h2>
-    <p>Guess the Number (Python) and Book Library (SQL).</p>
-    <a class="btn" href="https://github.com/MatveyKuzovkin/portfolio">My portfolio</a>
+    <h2 data-ru="Проекты">Projects</h2>
+    <p data-ru="Обработка результатов соревнований: Python, SQLite, Excel.">Competition results processing: Python, SQLite, Excel.</p>
+    <p><a class="btn" href="https://github.com/MatveyKuzovkin/my-swim-project">Swim Project 🏊</a>
+       <a class="btn" href="https://github.com/MatveyKuzovkin/portfolio" data-ru="Моё портфолио">My portfolio</a></p>
   </div>
 
   <div class="card">
-    <h2>My goals</h2>
+    <h2 data-ru="Сертификаты">Certificates</h2>
     <ul>
-      <li>Improve my Swim Project</li>
-      <li>Make my own game</li>
+      <li><a href="https://coursera.org/verify/NPTYKOFGD9GH">Python for Data Science, AI &amp; Development</a> (IBM, Coursera, 2026)</li>
+      <li><a href="https://coursera.org/verify/CAJFE9G85LL2">Introduction to Artificial Intelligence (AI)</a> (IBM, Coursera, 2026)</li>
+      <li><a href="https://coursera.org/verify/ABHEURY6U5SJ">Generative AI: Introduction and Applications</a> (IBM, Coursera, 2026)</li>
+      <li><a href="https://coursera.org/verify/S9G7QNK3OUGN">Generative AI: Prompt Engineering Basics</a> (IBM, Coursera, 2026)</li>
+      <li><a href="https://stepik.org/cert/2242001" data-ru="«Поколение Python»: курс для начинающих, 98%, с отличием">Python Generation: beginner course, 98%, with distinction</a> (Stepik, 2023)</li>
     </ul>
   </div>
 
-  <script>
-    let snowOn = true;
+  <div class="card">
+    <h2 data-ru="Контакты">Contacts</h2>
+    <p>Telegram: <a href="https://t.me/Calmoon">@Calmoon</a></p>
+    <p>Email: <a href="mailto:kmk89297559696@gmail.com">kmk89297559696@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/MatveyKuzovkin">MatveyKuzovkin</a></p>
+  </div>
 
-    function createSnowflake() {
+  <script>
+    const $ = id => document.getElementById(id);
+    const texts = document.querySelectorAll("[data-ru]");
+    texts.forEach(el => el.dataset.en = el.textContent);
+
+    let russian = false;
+    $("langButton").onclick = () => {
+      russian = !russian;
+      texts.forEach(el => el.textContent = russian ? el.dataset.ru : el.dataset.en);
+      document.documentElement.lang = russian ? "ru" : "en";
+      $("langButton").textContent = russian ? "🇬🇧 English" : "🇷🇺 Русский";
+    };
+
+    $("themeButton").onclick = () => {
+      const night = document.body.classList.toggle("night");
+      $("themeButton").textContent = night ? "☀️" : "🌙";
+    };
+
+    let snowOn = true;
+    $("snowButton").onclick = () => {
+      snowOn = !snowOn;
+      if (!snowOn) document.querySelectorAll(".snow").forEach(f => f.remove());
+    };
+
+    setInterval(() => {
       if (!snowOn || document.hidden) return;
       const flake = document.createElement("div");
       flake.className = "snow";
@@ -69,19 +99,7 @@
       flake.style.animationDuration = 5 + Math.random() * 5 + "s";
       document.body.appendChild(flake);
       setTimeout(() => flake.remove(), 10000);
-    }
-    setInterval(createSnowflake, 200);
-
-    document.getElementById("snowButton").onclick = function () {
-      snowOn = !snowOn;
-      this.textContent = snowOn ? "❄ Snow: on" : "❄ Snow: off";
-      if (!snowOn) document.querySelectorAll(".snow").forEach(f => f.remove());
-    };
-
-    document.getElementById("themeButton").onclick = function () {
-      const night = document.body.classList.toggle("night");
-      this.textContent = night ? "☀️ Day" : "🌙 Night";
-    };
+    }, 200);
   </script>
 </body>
 </html>
