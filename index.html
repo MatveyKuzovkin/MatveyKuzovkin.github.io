@@ -15,6 +15,8 @@
     h1 { margin-top:60px; }
     .card { background:var(--card); padding:20px; border-radius:16px; margin-top:20px;
             transition:transform .15s ease-out, box-shadow .15s; }
+    .stats { display:flex; justify-content:space-around; flex-wrap:wrap; text-align:center; }
+    .stats h2 { margin:0; }
     .btn { display:inline-block; background:var(--accent); color:var(--btn); border:none; border-radius:20px;
            padding:10px 16px; font-weight:bold; text-decoration:none; cursor:pointer; }
     a { color:var(--accent); overflow-wrap:anywhere; }
@@ -26,13 +28,11 @@
     #space { position:fixed; inset:0; z-index:20; background:rgba(2,6,23,.96); color:#e0f2fe; text-align:center;
              display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
     #space svg { width:100%; max-width:460px; max-height:60vh; }
-    #space line { stroke:#7dd3fc; stroke-width:1.5; stroke-dasharray:200; animation:draw 2s ease forwards; }
+    #space line { stroke:#7dd3fc; stroke-width:1.5; }
     #space circle { fill:white; filter:drop-shadow(0 0 8px #7dd3fc); }
     #space g { cursor:pointer; }
-    #space g:hover circle { fill:#fde68a; }
     #space text { fill:#e0f2fe; font-size:13px; text-anchor:middle; }
     #info { min-height:60px; max-width:400px; }
-    @keyframes draw { from { stroke-dashoffset:200; } to { stroke-dashoffset:0; } }
     .snow { position:fixed; top:-30px; color:white; text-shadow:0 0 4px #0284c7; pointer-events:none;
             animation:fall linear forwards; }
     @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
@@ -50,22 +50,42 @@
   <p id="moonText"></p>
   <h1 data-ru="Матвей Кузовкин 👋">Matvey Kuzovkin 👋</h1>
 
+  <div class="card stats">
+    <div><h2>9</h2><span data-ru="лет плавания">years of swimming</span></div>
+    <div><h2>5</h2><span data-ru="сертификатов">certificates</span></div>
+    <div><h2>B2</h2><span data-ru="английский">English</span></div>
+  </div>
+
   <div class="card">
-    <h2 data-ru="Коротко обо мне">Motivation letter</h2>
+    <h2 data-ru="Коротко обо мне">About me</h2>
     <p data-ru="Привет! Я Матвей. 9 лет плавания (2 разряд) научили меня дисциплине и умению идти к цели. Теперь эту настойчивость я вкладываю в программирование: учу Python и SQL и сделал программу, которая обрабатывает результаты соревнований по плаванию. Ещё мне интересны анализ процессов, понятная документация и искусственный интеллект. Моя цель — стать сильным IT-инженером.">Hi! I'm Matvey. Nine years of swimming (2nd sports rank) taught me discipline and how to reach my goals. Now I put that persistence into programming: I'm learning Python and SQL, and I built a program that processes swimming competition results. I'm also interested in process analysis, clear documentation and AI. My goal is to become a strong IT engineer.</p>
+  </div>
+
+  <div class="card">
+    <h2 data-ru="Как я работаю в команде">How I work in a team</h2>
+    <ul>
+      <li data-ru="Сначала уточняю задачу, потом делаю.">I clarify the task before I start.</li>
+      <li data-ru="Делю большую работу на маленькие шаги.">I split big work into small steps.</li>
+      <li data-ru="Не стесняюсь спрашивать, когда застрял.">I ask for help when I'm stuck.</li>
+      <li data-ru="Записываю решения, чтобы другим было понятно.">I write things down so others can follow.</li>
+    </ul>
   </div>
 
   <div class="card">
     <h2 data-ru="Навыки">Skills</h2>
     <p>Python · SQL (SQLite) · Git · BPMN · PlantUML</p>
-    <p data-ru="Английский: B2">English: B2</p>
   </div>
 
   <div class="card">
-    <h2 data-ru="Проекты">Projects</h2>
-    <p data-ru="Обработка результатов соревнований: Python, SQLite, Excel.">Competition results processing: Python, SQLite, Excel.</p>
-    <p><a class="btn" href="https://github.com/MatveyKuzovkin/my-swim-project">Swim Project 🏊</a>
-       <a class="btn" href="https://github.com/MatveyKuzovkin/portfolio" data-ru="Моё портфолио">My portfolio</a></p>
+    <h2>🏊 Swim Project</h2>
+    <p data-ru="Обрабатывает результаты соревнований: считает места и очки, создаёт протокол в Excel, ищет участника по фамилии.">Processes competition results: calculates places and points, builds an Excel protocol, finds a swimmer by last name.</p>
+    <a class="btn" href="https://github.com/MatveyKuzovkin/my-swim-project" data-ru="Смотреть проект">View project</a>
+  </div>
+
+  <div class="card">
+    <h2 data-ru="🤖 Системный анализ с ИИ">🤖 System analysis with AI</h2>
+    <p data-ru="Онлайн-заявки на соревнования: требования, процесс, план работ и риски.">Online competition entries: requirements, process, project plan and risks.</p>
+    <a class="btn" href="https://github.com/MatveyKuzovkin/portfolio/tree/main/04-ai-analysis" data-ru="Смотреть кейс">View case</a>
   </div>
 
   <div class="card">
@@ -84,6 +104,7 @@
     <p>Telegram: <a href="https://t.me/Calmoon">@Calmoon</a></p>
     <p>Email: <a href="mailto:kmk89297559696@gmail.com">kmk89297559696@gmail.com</a></p>
     <p>GitHub: <a href="https://github.com/MatveyKuzovkin">MatveyKuzovkin</a></p>
+    <p><a class="btn" href="https://github.com/MatveyKuzovkin/portfolio" data-ru="Моё портфолио">My portfolio</a></p>
   </div>
 
   <div id="space">
