@@ -8,7 +8,6 @@
   <style>
     :root { --bg1:#7dd3fc; --bg2:#e0f2fe; --text:#0c4a6e; --card:rgba(255,255,255,.75); --accent:#0369a1; --btn:white; }
     body.night { --bg1:#020617; --bg2:#1e3a8a; --text:#e0f2fe; --card:rgba(15,23,42,.75); --accent:#7dd3fc; --btn:#0f172a; }
-    html { background:var(--bg1); }
     body { font-family:sans-serif; line-height:1.6; color:var(--text); position:relative; isolation:isolate;
            min-height:100vh; max-width:640px; margin:0 auto; padding:30px 20px; }
     #bg { position:fixed; inset:0; z-index:-2; background:linear-gradient(180deg,var(--bg1),var(--bg2)); }
@@ -23,11 +22,17 @@
     li { margin-bottom:8px; }
     #moon { position:fixed; top:16px; right:16px; width:70px; height:70px; z-index:10;
             cursor:pointer; filter:drop-shadow(0 0 18px #bae6fd); }
-    #moonText { position:fixed; top:90px; right:16px; width:70px; margin:0;
-                text-align:center; font-size:12px; z-index:10; }
-    #game { position:fixed; inset:0; z-index:20; background:rgba(2,6,23,.95); color:white;
-            display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
-    #play { border:2px solid #7dd3fc; border-radius:16px; touch-action:none; }
+    #moonText { position:fixed; top:90px; right:16px; width:70px; margin:0; text-align:center; font-size:12px; z-index:10; }
+    #space { position:fixed; inset:0; z-index:20; background:rgba(2,6,23,.96); color:#e0f2fe; text-align:center;
+             display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
+    #space svg { width:100%; max-width:460px; max-height:60vh; }
+    #space line { stroke:#7dd3fc; stroke-width:1.5; stroke-dasharray:200; animation:draw 2s ease forwards; }
+    #space circle { fill:white; filter:drop-shadow(0 0 8px #7dd3fc); }
+    #space g { cursor:pointer; }
+    #space g:hover circle { fill:#fde68a; }
+    #space text { fill:#e0f2fe; font-size:13px; text-anchor:middle; }
+    #info { min-height:60px; max-width:400px; }
+    @keyframes draw { from { stroke-dashoffset:200; } to { stroke-dashoffset:0; } }
     .snow { position:fixed; top:-30px; color:white; text-shadow:0 0 4px #0284c7; pointer-events:none;
             animation:fall linear forwards; }
     @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
@@ -81,10 +86,24 @@
     <p>GitHub: <a href="https://github.com/MatveyKuzovkin">MatveyKuzovkin</a></p>
   </div>
 
-  <div id="game">
-    <div id="score"></div>
-    <canvas id="play" width="300" height="400"></canvas>
-    <button class="btn" id="closeGame">✕</button>
+  <div id="space">
+    <h2 data-ru="Созвездие Матвея">Matvey's constellation</h2>
+    <svg viewBox="0 0 300 260">
+      <line x1="40" y1="220" x2="80" y2="50"/><line x1="80" y1="50" x2="150" y2="145"/>
+      <line x1="150" y1="145" x2="220" y2="50"/><line x1="220" y1="50" x2="260" y2="220"/>
+      <g data-en-info="9 years of swimming, 2nd sports rank." data-ru-info="9 лет плавания, 2 разряд.">
+        <circle cx="40" cy="220" r="9"/><text x="40" y="248" data-ru="Плавание">Swimming</text></g>
+      <g data-en-info="Stepik and IBM certificates. My main language." data-ru-info="Сертификаты Stepik и IBM. Мой основной язык.">
+        <circle cx="80" cy="50" r="9"/><text x="80" y="28">Python</text></g>
+      <g data-en-info="SQLite in my Swim Project and Book Library." data-ru-info="SQLite в Swim Project и Book Library.">
+        <circle cx="150" cy="145" r="9"/><text x="150" y="175">SQL</text></g>
+      <g data-en-info="Three IBM courses on artificial intelligence." data-ru-info="Три курса IBM по искусственному интеллекту.">
+        <circle cx="220" cy="50" r="9"/><text x="220" y="28" data-ru="ИИ">AI</text></g>
+      <g data-en-info="English level B2." data-ru-info="Уровень английского B2.">
+        <circle cx="260" cy="220" r="9"/><text x="260" y="248" data-ru="Английский">English</text></g>
+    </svg>
+    <p id="info"></p>
+    <button class="btn" id="closeSpace">✕</button>
   </div>
 
   <script>
@@ -134,4 +153,53 @@
       if (document.body.classList.contains("night")) {
         s.fillStyle = "white";
         stars.forEach(p => s.fillRect(p.x*sky.width - mx*40*p.d, p.y*sky.height - my*40*p.d, p.d*2+.5, p.d*2+.5));
-        if (!shot && Math.random()
+        if (!shot && Math.random() < .006) shot = {x:Math.random()*sky.width, y:Math.random()*sky.height/3, life:40};
+        if (shot) {
+          s.strokeStyle = "rgba(255,255,255," + shot.life/40 + ")";
+          s.beginPath(); s.moveTo(shot.x, shot.y); s.lineTo(shot.x-60, shot.y-30); s.stroke();
+          shot.x += 9; shot.y += 4.5;
+          if (--shot.life <= 0) shot = null;
+        }
+      }
+      requestAnimationFrame(drawSky);
+    }
+    drawSky();
+
+    // Фаза луны
+    const days = (Date.now() - Date.UTC(2000,0,6,18,14)) / 86400000;
+    const phase = (days % 29.530588853) / 29.530588853;
+    const k = Math.cos(2*Math.PI*phase), m = $("moon").getContext("2d");
+    m.fillStyle = "#334155"; m.beginPath(); m.arc(60,60,55,0,7); m.fill();
+    if (phase > .5) { m.translate(120,0); m.scale(-1,1); }
+    m.fillStyle = "#f8fafc"; m.beginPath();
+    m.arc(60,60,55,-Math.PI/2,Math.PI/2);
+    m.ellipse(60,60,55*Math.abs(k),55,0,Math.PI/2,-Math.PI/2,k>0);
+    m.fill();
+    $("moonText").textContent = Math.round((1-k)*50) + "%";
+
+    // Созвездие (клик по луне)
+    $("moon").onclick = () => {
+      $("info").textContent = russian ? "Нажми на звезду ✨" : "Tap a star ✨";
+      $("space").style.display = "flex";
+    };
+    $("closeSpace").onclick = () => $("space").style.display = "none";
+    document.querySelectorAll("#space g").forEach(star => {
+      star.onclick = star.onpointerenter = () =>
+        $("info").textContent = russian ? star.dataset.ruInfo : star.dataset.enInfo;
+    });
+
+    // 3D-карточки
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse") return;
+        const box = card.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width - .5;
+        const y = (e.clientY - box.top) / box.height - .5;
+        card.style.transform = `perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) scale(1.02)`;
+        card.style.boxShadow = `${-x*25}px ${-y*25}px 30px rgba(0,0,0,.25)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; card.style.boxShadow = ""; });
+    });
+  </script>
+</body>
+</html>
