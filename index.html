@@ -13,6 +13,7 @@
            min-height:100vh; max-width:640px; margin:0 auto; padding:30px 20px; }
     #bg { position:fixed; inset:0; z-index:-2; background:linear-gradient(180deg,var(--bg1),var(--bg2)); }
     #sky { position:fixed; inset:0; z-index:-1; pointer-events:none; }
+    h1 { margin-top:60px; }
     .card { background:var(--card); padding:20px; border-radius:16px; margin-top:20px;
             transition:transform .15s ease-out, box-shadow .15s; }
     .btn { display:inline-block; background:var(--accent); color:var(--btn); border:none; border-radius:20px;
@@ -20,8 +21,10 @@
     a { color:var(--accent); overflow-wrap:anywhere; }
     a.btn { color:var(--btn); }
     li { margin-bottom:8px; }
-    #moon { display:block; margin:10px auto; cursor:pointer; filter:drop-shadow(0 0 18px #bae6fd); }
-    #moonText { text-align:center; margin:0; }
+    #moon { position:fixed; top:16px; right:16px; width:70px; height:70px; z-index:10;
+            cursor:pointer; filter:drop-shadow(0 0 18px #bae6fd); }
+    #moonText { position:fixed; top:90px; right:16px; width:70px; margin:0;
+                text-align:center; font-size:12px; z-index:10; }
     #game { position:fixed; inset:0; z-index:20; background:rgba(2,6,23,.95); color:white;
             display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
     #play { border:2px solid #7dd3fc; border-radius:16px; touch-action:none; }
@@ -38,9 +41,9 @@
   <button class="btn" id="themeButton">☀️</button>
   <button class="btn" id="snowButton">❄</button>
 
-  <h1 data-ru="Матвей Кузовкин 👋">Matvey Kuzovkin 👋</h1>
   <canvas id="moon" width="120" height="120"></canvas>
   <p id="moonText"></p>
+  <h1 data-ru="Матвей Кузовкин 👋">Matvey Kuzovkin 👋</h1>
 
   <div class="card">
     <h2 data-ru="Мотивационное письмо">Motivation letter</h2>
@@ -131,69 +134,4 @@
       if (document.body.classList.contains("night")) {
         s.fillStyle = "white";
         stars.forEach(p => s.fillRect(p.x*sky.width - mx*40*p.d, p.y*sky.height - my*40*p.d, p.d*2+.5, p.d*2+.5));
-        if (!shot && Math.random() < .006) shot = {x:Math.random()*sky.width, y:Math.random()*sky.height/3, life:40};
-        if (shot) {
-          s.strokeStyle = "rgba(255,255,255," + shot.life/40 + ")";
-          s.beginPath(); s.moveTo(shot.x, shot.y); s.lineTo(shot.x-60, shot.y-30); s.stroke();
-          shot.x += 9; shot.y += 4.5;
-          if (--shot.life <= 0) shot = null;
-        }
-      }
-      requestAnimationFrame(drawSky);
-    }
-    drawSky();
-
-    // Фаза луны
-    const days = (Date.now() - Date.UTC(2000,0,6,18,14)) / 86400000;
-    const phase = (days % 29.530588853) / 29.530588853;
-    const k = Math.cos(2*Math.PI*phase), m = $("moon").getContext("2d");
-    m.fillStyle = "#334155"; m.beginPath(); m.arc(60,60,55,0,7); m.fill();
-    if (phase > .5) { m.translate(120,0); m.scale(-1,1); }
-    m.fillStyle = "#f8fafc"; m.beginPath();
-    m.arc(60,60,55,-Math.PI/2,Math.PI/2);
-    m.ellipse(60,60,55*Math.abs(k),55,0,Math.PI/2,-Math.PI/2,k>0);
-    m.fill();
-    $("moonText").textContent = "🌙 " + Math.round((1-k)*50) + "%";
-
-    // Игра (клик по луне)
-    const play = $("play"), g = play.getContext("2d");
-    let basket = 150, flakes, score, end, last, frame;
-    play.onpointermove = e => basket = e.clientX - play.getBoundingClientRect().left;
-    function loop(now) {
-      const dt = Math.max(0, Math.min((now-last)/1000, .05)); last = now;
-      const left = Math.max(0, Math.ceil((end-now)/1000));
-      g.clearRect(0,0,300,400);
-      g.font = "24px sans-serif"; g.textAlign = "center"; g.fillStyle = "white";
-      if (left && Math.random() < dt*2.5) flakes.push({x:20+Math.random()*260, y:0});
-      flakes.forEach(f => {
-        f.y += 150*dt; g.fillText("❄", f.x, f.y);
-        if (f.y > 355 && f.y < 385 && Math.abs(f.x-basket) < 35) { score++; f.y = 500; }
-      });
-      flakes = flakes.filter(f => f.y < 420);
-      g.font = "44px sans-serif"; g.fillText("🧺", basket, 390);
-      $("score").textContent = "❄ " + score + "   ⏱ " + left;
-      if (left || flakes.length) frame = requestAnimationFrame(loop);
-    }
-    $("moon").onclick = () => {
-      $("game").style.display = "flex";
-      cancelAnimationFrame(frame);
-      flakes = []; score = 0; last = performance.now(); end = last + 30000;
-      frame = requestAnimationFrame(loop);
-    };
-    $("closeGame").onclick = () => { $("game").style.display = "none"; cancelAnimationFrame(frame); };
-
-    // 3D-карточки
-    document.querySelectorAll(".card").forEach(card => {
-      card.addEventListener("pointermove", e => {
-        if (e.pointerType !== "mouse") return;
-        const box = card.getBoundingClientRect();
-        const x = (e.clientX - box.left) / box.width - .5;
-        const y = (e.clientY - box.top) / box.height - .5;
-        card.style.transform = `perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) scale(1.02)`;
-        card.style.boxShadow = `${-x*25}px ${-y*25}px 30px rgba(0,0,0,.25)`;
-      });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; card.style.boxShadow = ""; });
-    });
-  </script>
-</body>
-</html>
+        if (!shot && Math.random()
